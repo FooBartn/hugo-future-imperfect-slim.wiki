@@ -55,8 +55,9 @@ in the comments.
     | GitLab | `https://staticman3.herokuapp.com` |
     | Framagit | `https://staticman-frama.herokuapp.com` |
 
-3. Proceed to the **root-level** repo config file `staticman.yml`.  Note that
-the name and path of this file *can't* be changed.
+3. Proceed to the **root-level** repo config file `staticman.yml`.  (Template
+available in this theme's `exampleSite/staticman.yml`.)  Note that the name and path
+of this file *can't* be changed.
 
     The parameter `moderation` is for comment moderation, and it defaults to
     `true`, so each new comment is created as a pull/merge request.  If it is
