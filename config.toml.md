@@ -142,4 +142,4 @@
 
 ## `.Site.Languages`
 
-## `.Site.social
+## `.Site.social`
