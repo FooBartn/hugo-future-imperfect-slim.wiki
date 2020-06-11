@@ -33,6 +33,9 @@ disqusShortname         = ""
 googleAnalytics         = ""
 pluralizeListTitles     = false
 disableLanguages        = [""]
+
+[outputs]
+  home                  = ["html", "json"]
 ```
 
 <dl>
@@ -54,6 +57,8 @@ disableLanguages        = [""]
   <dd>Sets titles on list pages to be plural. Example: <code>Post -> Posts</code></dd>
   <dt>disableLanguages</dt>
   <dd>Defines languages to disable when building the site.</dd>
+	<dt>[outputs]home</dt>
+	<dd>A parameter that allows for search functionality.</dd>
 </dl>
 
 ----
@@ -61,7 +66,6 @@ disableLanguages        = [""]
 Hugo Parameters beyond these can still be implemented as you see fit. Simply add them below `disableLangages` like so:
 
 ```toml
-...
 disableLanguages        = [""]
 enableEmoji             = true
 ```
@@ -82,10 +86,7 @@ These are parameters that are native to the *Hugo Future Imperfect Slim* theme. 
   highlightjsLang       = ["html", "css", "js", "toml"]
   viewMorePostsLink     = "/blog/"
   readingTime           = true
-  # Sets which Social Share links appear in posts.
-  # Options are twitter, facebook, reddit, linkedin, pinterest, email
-  socialShare           = ["twitter", "facebook", "reddit", "linkedin",
-                          "pinterest", "email"]
+  socialShare           = ["twitter", "facebook", "reddit", "linkedin", "pinterest", "email"]
 ```
 
 <dl>
@@ -157,12 +158,13 @@ These are parameters that are native to the *Hugo Future Imperfect Slim* theme. 
   <dd>Sets whether the navbarTitle adjusts to page.</dd>
 	<dd><img src="images/dynamicTitles.jpg"></dd>
   <dt>searchMenu</dt>
-  <dd>This is currently under development.</dd>
+  <dd>Sets whether there is a search menu globally accessible from the navbar.</dd>
+	<dd><img src="images/searchMenu.jpg"></dd>
   <dt>shareMenu</dt>
-  <dd>Sets whether there is a share menu accessible globally from the navbar.</dd>
+  <dd>Sets whether there is a share menu globally accessible from the navbar.</dd>
 	<dd><img src="images/shareMenu.jpg"></dd>
   <dt>languageMenu</dt>
-  <dd>Sets whether there is a language menu accessible globally from the navbar.</dd>
+  <dd>Sets whether there is a language menu globally accessible from the navbar.</dd>
 	<dd><img src="images/languageMenu.jpg"></dd>
 </dl>
 
@@ -180,6 +182,7 @@ These are optional parameters related to the sidebar of the site. They are recom
 	socialIntro           = true
 	hideWhenSingleColumn  = false
 	alwaysOnHomepage      = false
+
 	[params.intro.pic]
 		src                 = "/img/main/logo.jpg"
 		shape               = "circle"
@@ -255,6 +258,8 @@ These are optional parameters related to the sidebar of the site. They are recom
 
 *Hugo Future Imperfect Slim* comes with [Staticman](github.com/eduardoboucas/staticman) integration built-in. If Disque is enabled, it will take priority of Staticman. Feel free to check out both and decide which makes the most sense for your site. Please check [`staticman.yml`](staticman.yml) for additional settings.
 
+<img src="images/staticman.jpg">
+
 ```toml
 [params.staticman]
   enabled             = false
@@ -263,6 +268,7 @@ These are optional parameters related to the sidebar of the site. They are recom
   username            = ""
   repo                = ""
   branch              = ""
+
   [params.staticman.recaptcha]
     siteKey           = ""
     encryptedKey      = ""
@@ -276,7 +282,7 @@ These are optional parameters related to the sidebar of the site. They are recom
 	<dt>gitProvider, username, repo, & branch</dt>
 	<dd>Defines the path to post comments to.</dd>
 	<dt>siteKey & encryptedKey</dt>
-	<dd>Defines the keys required for recaptcha to work. Please see the <a href="staticman.yml.md">Staticman documentation</a> for additional information.</dd>
+	<dd>Defines the keys required for reCAPTCHA to work. Please see the <a href="staticman.yml.md">Staticman documentation</a> for additional information.</dd>
 </dl>
 
 # Menu Parameters
@@ -299,8 +305,6 @@ These are optional parameters related to the sidebar of the site. They are recom
 		url               = "/about/"
 		pre               = "<i class='far fa-id-card'></i>"
 		weight            = 2
-
-		...
 ```
 
 <dl>
@@ -355,13 +359,13 @@ If your language is not supported, we encourage you to create the apporiate lang
 		url               = "/"
 		pre               = "<i class='fas fa-home'></i>"
 		weight            = 1
-
-		...
 ```
 
 # Social Parameters
 
 These parameters create a link to your social media accounts. You should use your username unless another value is requested. There are affected by `socialAppearAtTop` and `socialAppearAtBottom`.
+
+<img src="images/social.jpg">
 
 ```toml
 [social]
@@ -370,6 +374,4 @@ These parameters create a link to your social media accounts. You should use you
 	gitlab                = ""
 	stackoverflow         = "" # User Number
 	bitbucket             = ""
-
-	...
 ```

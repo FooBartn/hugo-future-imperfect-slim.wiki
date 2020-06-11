@@ -1,100 +1,163 @@
-:email: Please don't hesitate to ping @VincentTam on GitHub/GitLab/leave a comment on [his blog](https://vincenttam.gitlab.io/)/send him an email to ask for help.
+[Staticman](https://staticman.net) is a comment engine for static sites that was
+developed by [Eduardo Boucas](https://github.com/eduardoboucas/). Unlike Disqus
+and other similar comment engine, all content is hosted directly on your site
+rather than on someone else's server.
 
-Procedures to start using [Staticman](https://staticman.net):
+*Note:* If you need any assistance with Staticman, please don't hesitate to
+contact @VincentTam on [GitHub](https://github.com/VincentTam) or [GitLab](https://gitlab.com/VincentTam).
+Additionally, check [his blog](https://vincenttam.gitlab.io/) for more ways to
+contact him.
 
-1. Add Staticman bot<del>/app</del>, depending on your Git service provider.
-    - GitHub: choose <del>either one of</del> the following method
-        + <del>GitHub App: refer to issue
-        [eduardoboucas/staticman#243](https://github.com/eduardoboucas/staticman/issues/243)
-        for detailed procedures.</del>
-        :warning: Due to issue [eduardoboucas/staticman#307](https://github.com/eduardoboucas/staticman/issues/307), the official production instance "api.staticman.net" is inaccessible for the moment.
-        + GitHub bot: invite
-        **[@staticmanlab](https://github.com/staticmanlab)** as a collaborator
-        to your repository (by going to your repository's **Settings** page,
-        navigating to the **Collaborators** tab.
+<!-- TOC depthFrom:1 depthTo:6 withLinks:1 updateOnSave:1 orderedList:0 -->
 
-            ![add staticmanlab on GitHub](https://user-images.githubusercontent.com/5748535/62385579-c5fc3a80-b555-11e9-9a87-a71e00022d13.png)
+- [Adding Staticman](#adding-staticman)
+	- [GitHub](#github)
+	- [Gitlab](#gitlab)
+	- [Farmagit](#farmagit)
+- [Initiate in `config.toml`](#initiate-in-configtoml)
+- [Initiate in `staticman.yml`](#initiate-in-staticmanyml)
+- [Optional](#optional)
+	- [reCAPTCHA](#recaptcha)
+	- [Prevent Excess Branches (GitHub Only)](#prevent-excess-branches-github-only)
 
-            Then help **[@staticmanlab](https://github.com/staticmanlab)**
-            accept the invitation by going to
+<!-- /TOC -->
 
-                https://staticman3.herokuapp.com/v3/connect/github/<username>/<repo-name>
+# Adding Staticman
 
-            ![help staticmanlab accept invitation](https://user-images.githubusercontent.com/5748535/62385576-c563a400-b555-11e9-988b-d6c43226ca53.png)
+## GitHub
 
-            Now, **[@staticmanlab](https://github.com/staticmanlab)** has been
-            invited to your repository.
+Since the official GitHub App is inaccessible at this time<sup>[1](#official)</sup>,
+the theme utilizes the bot created by @VincentTam.
 
-            ![staticmanlab invited to GitHub repo](https://user-images.githubusercontent.com/5748535/62385578-c5fc3a80-b555-11e9-80ca-f687930a0917.png)
+1. Invite [**@staticmanlab**](https://github.com/staticmanlab) as a collaborator
+to your project. This can be done by going your project, then **Settings →
+Manage access → invite a collaborator**, and finally searching for
+the bot, **@staticmanlab**.
 
-    - GitLab: Add the GitLab user associated with your Staticman API endpoint
-      (e.g. **[@staticmanlab](https://github.com/staticmanlab)** as a
-      "**developer**" for your project by going to **Settings → Members → Invite
-      member**.
+![Add Staticman Bot on GitHub](images/collaborator.jpg)
 
-      There's *no* invitation acceptance mechanism on GitLab.  The invited
-      member enjoys the privileges once the invitation is sent.  Therefore,
-      there's *no* need to hit `/connect`.
+2. Confirm the collaborator invitation by going to: `https://staticman3.herokuapp.com/v3/connect/github/<username>/<repo-name>`.
 
-    - Framagit: Since Framagit is a fork of GitLab, the overall setup is similar
-      to that on GitLab.  (Note that the Framagit bot is named as
-      **[@statimcanlab1](https://framagit.org/staticmanlab1)**.)
+	This should return the message "OK!"
 
-        ![@staticmanlab1 invited to Framagit repo](https://user-images.githubusercontent.com/5748535/62385580-c5fc3a80-b555-11e9-94b4-277cfccc32d7.png)
+![Confirm Staticman Bot on GitHub](images/confirmCollaborator.jpg)
 
-2. Fill in the site config file `config.toml` with reference to the instructions
-in the comments.
+Staticman has now been added to your project.
 
-    Framagit users may choose `gitlab` for `gitProvider` in `config.toml`.
+## Gitlab
 
-    In case of empty `endpoint`, the public Framagit instance will be used.
+Add **[@staticmanlab](https://github.com/staticmanlab)** as a developer to your
+project. This can be done by going to your project, then **Settings → Members
+→ Invite member**, and finally searching for the bot, **@staticmanlab**.
 
-    | instance | `endpoint` |
-    | --- | --- |
-    | <del>official production</del> | <del>`https://api.staticman.net`</del> |
-    | GitLab | `https://staticman3.herokuapp.com` |
-    | Framagit | `https://staticman-frama.herokuapp.com` |
+Staticman has now been added to your project.
 
-3. Proceed to the **root-level** repo config file `staticman.yml`.  (Template
-available in this theme's `exampleSite/staticman.yml`.)  Note that the name and path
-of this file *can't* be changed.
+*Note:* There is no need to hit `/connect` as required on GitHub.
 
-    The parameter `moderation` is for comment moderation, and it defaults to
-    `true`, so each new comment is created as a pull/merge request.  If it is
-    switched to `false`, then Staticman will directly commit against the
-    configured `branch`.
+## Farmagit
 
-    If you are working on GitLab/Framagit and you have set `moderation: false`,
-    depending on your `branch`, you might need the following steps.
+Since Farmagit is a fork of GitLab, the overall setup is the same. The only
+difference is that the bot on Farmagit is **[@statimcanlab1](https://framagit.org/staticmanlab1)**.
 
-    - protected branch (e.g. `master`): Go to **Settings → Repository →
-      Protected Branches** and permit the GitLab bot to push against that
-      branch.
-    - unprotected branch (GitHub's default): *no* measures needed.
+# Initiate in `config.toml`
 
-4. (Optional, GitHub only) To prevent old inactive branches (representing
-approved comments) from piling up, you may go to your repository's **Settings →
-Webhooks**.
+Complete the Staticman parameters within the [`config.toml`](config.toml#paramsstaticman).
 
-    - Make sure to input the **Payload URL** according to your chosen
-      `endpoint`.  For example, the default `endpoint` is
-      `https://staticman3.herokuapp.com`, so the corresponding
-      **Payload URL** should be `https://staticman3.herokuapp.com/v1/webhook`.
-    - Set **Content type** to be **application/json**.
-    - Leave **Secret** empty.
-    - :ballot_box_with_check: **Enable :lock: SSL verification**.
-    - :radio_button: **Let me select individual events** and
-      :ballot_box_with_check: check **Pull Requests**.
-    - :ballot_box_with_check: Check **Active**.
+```toml
+[params.staticman]
+  enabled             = false
+  api                 = ""  # No Trailing Slash
+  gitProvider         = "github"
+  username            = ""
+  repo                = ""
+  branch              = ""
 
-    Reference:
-    [Staticman's documenation for webhooks](https://staticman.net/docs/webhooks)
+  [params.staticman.recaptcha]
+    siteKey           = ""
+    encryptedKey      = ""
+```
 
-    :information_source: For each GitLab Merge Request, there's a
-    :ballot_box_with_check: checkbox for deleting the source branch next to the
-    "Merge" button, so there's _no_ need to set up Webhooks for working with
-    GitLab online.
+<dl>
+	<dt>enabled</dt>
+	<dd>Sets whether to use Staticman for comments.</dd>
+	<dt>api</dt>
+	<dd>Defines link to Staticman API. Defaults to <code>staticman3.herokuapp.com</code>.</dd>
+	<dt>gitProvider, username, repo, & branch</dt>
+	<dd>Defines the path to post comments to.</dd>
+	<dt>siteKey & encryptedKey</dt>
+	<dd>Defines the keys required for reCAPTCHA to work.</dd>
+</dl>
 
-5. (Optional, but recommended) To stop spam bots, it's suggested to enable
-[reCAPTCHA](https://developers.google.com/recaptcha/docs/display).  You may
-refer to the site config file for details.
+---
+
+| API Options | Endpoint |
+| --- | --- |
+| <del>Official Production</del><sup>[1](#official)</sup> | <del>`https://api.staticman.net`</del><sup>[1](#official)</sup> |
+| GitHub | `https://staticman3.herokuapp.com` |
+| GitLab | `https://staticman3.herokuapp.com` |
+| Framagit | `https://staticman-frama.herokuapp.com` |
+
+# Initiate in `staticman.yml`
+
+Within the `exampleSite` directory, there is a Staticman config file named
+`staticman.yml`. This file should be moved to the root directory of your site
+(the same location as your `config.toml`).
+
+<dl>
+	<dt>branch</dt>
+	<dd>Sets which branch to commit comments to.</dd>
+	<dt>moderation</dt>
+	<dd>Sets whether to moderate comments through pull requests or not. Default to <code>true</code>.</dd>
+	<dt>reCaptcha: enabled</dt>
+	<dd>Sets whether to enable reCAPTCHA.</dd>
+	<dt>reCaptcha: siteKey & encryptedKey</dt>
+	<dd>Defines the keys required for reCAPTCHA to work. Please see the <a href="#recaptcha">Optional: reCAPTCHA</a> below for additional information.</dd>
+</dl>
+
+If you are working on GitLab/Framagit and you have set `moderation: false`,
+depending on your `branch`, you might need to take these additional steps.
+
+- For protected branches (e.g. `master`), go to **Settings → Repository → Protected Branches** and permit the Staticman bot to push against that branch.
+- For unprotected branch (GitHub's default), there are no additional measures needed *no* measures needed.
+
+# Optional
+
+## reCAPTCHA
+
+To prevent spam, please enable [reCAPTCHA](https://www.google.com/recaptcha/intro/v3.html).
+As of right now, you should specifically use [reCAPTCHA v2 Checkbox](https://developers.google.com/recaptcha/docs/display).
+
+1. Register a new site for [reCAPTCHA](https://www.google.com/recaptcha/admin/create).
+2. Select **reCAPTCHA v2** then **"I'm not a robot" Checkbox**.
+3. Add your `baseurl` to **Domains**. If you would like to test locally, add
+`localhost`.
+4. Copy your **Site Key** and paste it into both the `config.toml` and `staticman.yml`.
+5. Encrypt your **Secret Key** by hitting the Staticman API at `https://{your-staticman-api}/v3/encrypt/{your-site-secret}`. An example using the default endpoint would be `https://staticman3.herokuapp.com/v3/encrypt/exampleSecretKey`.
+6. Copy your newly encrypted secret key and paste it into both the `config.toml`
+and `staticman.yml`.
+
+:warning: Do **not** push your *Secret Key* to your repository as this is a
+security risk. You **should** push your *Encrypted Key* from the Staticman API.
+:warning:
+
+## Prevent Excess Branches (GitHub Only)
+
+To prevent excess branches (from comment pull requests) from piling up, please go to
+your project, then **Settings → Webhooks**.
+
+1. Set **Payload URL** to the endpoint set in your `config.toml`. The default is
+`https://staticman3.herokuapp.com`.
+2. Add `/v1/webook` to the end of the **Payload URL**. For example, `https://staticman3.herokuapp.com/v1/webhook`.
+3. Set **Content type** to **application/json**.
+4. Select **Let me select individual events.** and then select **Pull Requests**.
+5. Ensure **Active** is checked.
+
+For further reference, check the [Staticman documentation for webhooks](https://staticman.net/docs/webhooks).
+
+*Note:* This is unnecessary with GitLab and Farmagit as there is a checkbox for
+deleting the source branch next to the **Merge** button in each pull request.
+
+---
+
+<a id="official">1</a>: Due to [eduardoboucas/staticman#307](https://github.com/eduardoboucas/staticman/issues/307),
+the official production instance, `api.staticman.net`, is inaccessible.
