@@ -34,13 +34,13 @@ to your project. This can be done by going your project, then **Settings →
 Manage access → invite a collaborator**, and finally searching for
 the bot, **@staticmanlab**.
 
-![Add Staticman Bot on GitHub](images/collaborator.jpg)
+![Add Staticman Bot on GitHub](images/staticman/collaborator.jpg)
 
 2. Confirm the collaborator invitation by going to: `https://staticman3.herokuapp.com/v3/connect/github/<username>/<repo-name>`.
 
 	This should return the message "OK!"
 
-![Confirm Staticman Bot on GitHub](images/confirmCollaborator.jpg)
+![Confirm Staticman Bot on GitHub](images/staticman/confirmCollaborator.jpg)
 
 Staticman has now been added to your project.
 
