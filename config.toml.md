@@ -24,7 +24,7 @@ These are parameters that are native to Hugo. For an extensive list, please refe
 The `config.toml` for *Hugo Future Imperfect Slim* defines the following parameters:
 
 ```toml
-baseurl                 = "https://example.com/"
+baseurl                 = "example.com"
 DefaultContentLanguage  = "en"
 title                   = "Hugo Future Imperfect Slim"
 theme                   = "hugo-future-imperfect-slim"
@@ -32,7 +32,10 @@ paginate                = 3
 disqusShortname         = ""
 googleAnalytics         = ""
 pluralizeListTitles     = false
-disableLanguages        = [""]
+disableLanguages        = []
+
+[markup.goldmark.renderer]
+	unsafe								= true
 
 [outputs]
   home                  = ["html", "json"]
@@ -57,6 +60,8 @@ disableLanguages        = [""]
   <dd>Sets titles on list pages to be plural. Example: <code>Post -> Posts</code></dd>
   <dt>disableLanguages</dt>
   <dd>Defines languages to disable when building the site.</dd>
+	<dt>[markup.goldmark.renderer]unsafe</dt>
+	<dd>A parameter that allows for inline HTML.</dd>
 	<dt>[outputs]home</dt>
 	<dd>A parameter that allows for search functionality.</dd>
 </dl>
@@ -66,7 +71,7 @@ disableLanguages        = [""]
 Hugo Parameters beyond these can still be implemented as you see fit. Simply add them below `disableLangages` like so:
 
 ```toml
-disableLanguages        = [""]
+disableLanguages        = []
 enableEmoji             = true
 ```
 
@@ -82,10 +87,11 @@ These are parameters that are native to the *Hugo Future Imperfect Slim* theme. 
   cssFiles              = ["default"]
   jsFiles               = ["default"]
   highlightjs           = true
-  highlightjsTheme      = "github"
-  highlightjsLang       = ["html", "css", "js", "toml"]
+  highlightjsTheme      = "default"
+  highlightjsLang       = []
   viewMorePostsLink     = "/blog/"
   readingTime           = true
+	imageStrech						= ""
   socialShare           = ["twitter", "facebook", "reddit", "linkedin", "pinterest", "email"]
 ```
 
@@ -97,18 +103,22 @@ These are parameters that are native to the *Hugo Future Imperfect Slim* theme. 
   <dt>highlightjs</dt>
   <dd>Sets whether to utilize Highlight.js for syntax highlighting.</dd>
   <dt>highlightjsTheme</dt>
-  <dd>Defines the Highlight.js theme.</dd>
+  <dd>Defines the <a href="https://highlightjs.org/static/demo/">Highlight.js theme</a>. By default, the theme is "default." <</dd>
   <dt>highlightjsLang</dt>
-  <dd>Defines the languages to load for Highlight.js syntax highlighting.</dd>
+  <dd>Defines the extended languages to load for Highlight.js syntax highlighting. By default, the <a href="https://highlightjs.org/download/">common languages</a> are included.</dd>
   <dt>viewMorePostsLink</dt>
   <dd>Defines where "See More" buttons link to.</dd>
-	<dd><img src="images/seeMore.jpg"></dd>
+	<dd><img src="images/config/seeMore.jpg"></dd>
   <dt>readingTime</dt>
   <dd>Sets whether estimated reading time is added to post headers.</dd>
-	<dd><img src="images/readingTime.jpg"></dd>
+	<dd><img src="images/config/readingTime.jpg"></dd>
+  <dt>imageStretch</dt>
+  <dd>Defines a sitewide default stretch parameter for header images. Supported values are "horizontal" or "h", and "vertical" or "v".</dd>
+	<dd><code>horizontal</code><br><img src="images/config/imageStretch-2.jpg" width="50%"><img src="images/config/imageStretch-h.jpg" width="50%"></dd>
+	<dd><code>vertical</code><br><img src="images/config/imageStretch-1.jpg" width="50%"><img src="images/config/imageStretch-v.jpg" width="50%"></dd>
   <dt>socialShare</dt>
   <dd>Defines which social media share links appear. Options are twitter, facebook, reddit, linkedin, pinterest, and email.</dd>
-	<dd><img src="images/socialShare.jpg"></dd>
+	<dd><img src="images/config/socialShare.jpg"></dd>
 </dl>
 
 ## `[params.meta]`
@@ -153,26 +163,26 @@ These are parameters that are native to the *Hugo Future Imperfect Slim* theme. 
 <dl>
   <dt>navbarTitle</dt>
   <dd>Defines the title in the navbar.</dd>
-	<dd><img src="images/navbarTitle.jpg"></dd>
+	<dd><img src="images/config/navbarTitle.jpg"></dd>
   <dt>dynamicTitles</dt>
   <dd>Sets whether the navbarTitle adjusts to page.</dd>
-	<dd><img src="images/dynamicTitles.jpg"></dd>
+	<dd><img src="images/config/dynamicTitles.jpg"></dd>
   <dt>searchMenu</dt>
   <dd>Sets whether there is a search menu globally accessible from the navbar.</dd>
-	<dd><img src="images/searchMenu.jpg"></dd>
+	<dd><img src="images/config/searchMenu.jpg"></dd>
   <dt>shareMenu</dt>
   <dd>Sets whether there is a share menu globally accessible from the navbar.</dd>
-	<dd><img src="images/shareMenu.jpg"></dd>
+	<dd><img src="images/config/shareMenu.jpg"></dd>
   <dt>languageMenu</dt>
   <dd>Sets whether there is a language menu globally accessible from the navbar.</dd>
-	<dd><img src="images/languageMenu.jpg"></dd>
+	<dd><img src="images/config/languageMenu.jpg"></dd>
 </dl>
 
 ## `[params.intro]`
 
 These are optional parameters related to the sidebar of the site. They are recommended, but not required for the theme to function properly. HTML **is** supported within the parameters.
 
-![Intro](images/intro.jpg)
+![Intro](images/config/intro.jpg)
 
 ```toml
 [params.intro]
@@ -226,20 +236,20 @@ These are optional parameters related to the sidebar of the site. They are recom
 <dl>
   <dt>about</dt>
   <dd>Defines text in the "About" area of the sidebar.</dd>
-	<dd><img src="images/about.jpg"></dd>
+	<dd><img src="images/config/about.jpg"></dd>
   <dt>postAmount</dt>
   <dd>Defines the number of posts to display in the "Recent Posts" area of the sidebar.</dd>
-	<dd><img src="images/postAmount.jpg"></dd>
+	<dd><img src="images/config/postAmount.jpg"></dd>
   <dt>categories</dt>
   <dd>Sets whether to display the "Categories" area of the sidebar.</dd>
-	<dd><img src="images/categories.jpg"></dd>
+	<dd><img src="images/config/categories.jpg"></dd>
   <dt>categoriesByCount</dt>
   <dd>Sets whether to sort the categories by count.</dd>
 </dl>
 
 ## `[params.footer]`
 
-![Footer](images/footer.jpg)
+![Footer](images/config/footer.jpg)
 
 ```toml
 [params.footer]
@@ -258,7 +268,7 @@ These are optional parameters related to the sidebar of the site. They are recom
 
 *Hugo Future Imperfect Slim* comes with [Staticman](github.com/eduardoboucas/staticman) integration built-in. If Disque is enabled, it will take priority of Staticman. Feel free to check out both and decide which makes the most sense for your site. Please check [`staticman.yml`](staticman.yml) for additional settings.
 
-<img src="images/staticman.jpg">
+![Staticman](images/config/staticman.jpg)
 
 ```toml
 [params.staticman]
@@ -287,7 +297,7 @@ These are optional parameters related to the sidebar of the site. They are recom
 
 # Menu Parameters
 
-![Menu](images/menu.jpg)
+![Menu](images/config/menu.jpg)
 
 ```toml
 [menu]
@@ -365,7 +375,7 @@ If your language is not supported, we encourage you to create the apporiate lang
 
 These parameters create a link to your social media accounts. You should use your username unless another value is requested. There are affected by `socialAppearAtTop` and `socialAppearAtBottom`.
 
-<img src="images/social.jpg">
+![Social Parameters](images/config/social.jpg)
 
 ```toml
 [social]
