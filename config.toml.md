@@ -35,7 +35,7 @@ pluralizeListTitles     = false
 disableLanguages        = []
 
 [markup.goldmark.renderer]
-	unsafe								= true
+  unsafe                = true
 
 [outputs]
   home                  = ["html", "json"]
@@ -91,7 +91,7 @@ These are parameters that are native to the *Hugo Future Imperfect Slim* theme. 
   highlightjsLang       = []
   viewMorePostsLink     = "/blog/"
   readingTime           = true
-	imageStrech						= ""
+  imageStrech           = ""
   socialShare           = ["twitter", "facebook", "reddit", "linkedin", "pinterest", "email"]
 ```
 
