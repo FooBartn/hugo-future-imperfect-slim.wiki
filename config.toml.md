@@ -264,6 +264,34 @@ These are optional parameters related to the sidebar of the site. They are recom
 	<dd>Sets whether social media icons are displayed for the site footer.</dd>
 </dl>
 
+## `[params.uterrances]`
+*Hugo Future Imperfect Slim* comes with [Utteranc.es](https://github.com/utterance/utterances) integration built-in. If Disque is enabled, it will take priority over Utterances. Feel free to check out both and decide which makes the most sense for your site.
+
+```toml
+[params.utterances]
+  enabled             = false
+  repo                = ""
+  issueTerm           = "pathname"
+  issueNumber         = ""
+  label               = "" 
+  theme               = "github-light"
+```
+
+<dl>
+<dt>enabled</dt>
+<dd>Sets whether to use Utterances for comments.</dd>
+<dt>repo</dt>
+<dd>What Github repo to use. Format: username/repo</dd>
+<dt>issueterm</dt>
+<dd>Specifies the option for matching issues to posts. Default: pathname. Options: pathname, url, title, og:title</dd>
+<dt>issueNumber</dt>
+<dd>Comments go to a specific issue number. Issue must already exist. If issueTerm is also set, it will override this</dd>
+<dt>label</dt>
+<dd>Label names are case sensitive. The label must exist in your repo- Utterances cannot attach labels that do not exist. Emoji are supported in label names.</dd>
+ <dt>theme</dt>
+<dd>Choose an Utterances theme that matches your blog. Options: github-light, github-dark, github-dark-orange, icy-dark, dark-blue, photon-dark, boxy-light</dd>
+</dl>
+
 ## `[params.staticman]`
 
 *Hugo Future Imperfect Slim* comes with [Staticman](github.com/eduardoboucas/staticman) integration built-in. If Disque is enabled, it will take priority of Staticman. Feel free to check out both and decide which makes the most sense for your site. Please check [`staticman.yml`](staticman.yml) for additional settings.
