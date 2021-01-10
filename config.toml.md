@@ -265,7 +265,7 @@ These are optional parameters related to the sidebar of the site. They are recom
 </dl>
 
 ## `[params.uterrances]`
-*Hugo Future Imperfect Slim* comes with [Utteranc.es](https://github.com/utterance/utterances) integration built-in. If Disque is enabled, it will take priority over Utterances. Feel free to check out both and decide which makes the most sense for your site.
+*Hugo Future Imperfect Slim* comes with [Utteranc.es](https://github.com/utterance/utterances) integration built-in. If Disque is enabled, it will take priority over Utterances. Feel free to check out any of the comments integrations decide which makes the most sense for your site.
 
 ```toml
 [params.utterances]
@@ -294,7 +294,7 @@ These are optional parameters related to the sidebar of the site. They are recom
 
 ## `[params.staticman]`
 
-*Hugo Future Imperfect Slim* comes with [Staticman](github.com/eduardoboucas/staticman) integration built-in. If Disque is enabled, it will take priority of Staticman. Feel free to check out both and decide which makes the most sense for your site. Please check [`staticman.yml`](staticman.yml) for additional settings.
+*Hugo Future Imperfect Slim* comes with [Staticman](github.com/eduardoboucas/staticman) integration built-in. If Disque or Utterances is enabled, it will take priority over Staticman. Feel free to check out any of the comments integrations decide which makes the most sense for your site. Please check [`staticman.yml`](staticman.yml) for additional settings.
 
 ![Staticman](images/config/staticman.jpg)
 
